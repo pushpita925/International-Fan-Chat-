@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #FAF8FF;
+  --color-surface: #FFFFFF;
+  --color-tint: #F1EBFF;
+  --color-tint-strong: #E6DCFD;
+  --color-hairline: #E9E3F5;
+  --color-ink: #1E1B4B;
+  --color-ink-muted: #5B5675;
+  --color-ink-subtle: #7E7899;
+  --color-brand: #6D28D9;
+  --color-brand-hover: #5B21B6;
+  --color-brand-soft: #EDE9FE;
+  --color-danger: #BE123C;
+  --color-success: #047857;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  button,
+  [role="button"],
+  a {
+    cursor: pointer;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth animated SVG sticker keyframes */
+@keyframes sticker-float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-4px) scale(1.04); }
+}
+
+@keyframes sticker-wiggle {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+
+@keyframes sticker-pulse-scale {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.animate-sticker-float {
+  animation: sticker-float 2.4s ease-in-out infinite;
+}
+
+.animate-sticker-wiggle {
+  animation: sticker-wiggle 1.8s ease-in-out infinite;
+}
+
+.animate-sticker-pulse {
+  animation: sticker-pulse-scale 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-sticker-float,
+  .animate-sticker-wiggle,
+  .animate-sticker-pulse {
+    animation: none;
+  }
+}
+
+/* Clean custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #D8CEF0;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #BBA9EA;
+}

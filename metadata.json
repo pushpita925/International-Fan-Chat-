@@ -1,0 +1,6 @@
+{
+  "name": "International Fan Chat",
+  "description": "Global social networking platform with translated feeds, 50k-member communities, live chat, exclusive stickers, and safety controls.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
